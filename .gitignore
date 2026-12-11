@@ -7,7 +7,15 @@ blob-report/
 !.env.example
 .auth/
 storageState*.json
+storage-state*.json
 playwright/.auth/
+cookies*.json
+screenshots/
+videos/
+traces/
+test-failed-*.png
+test-finished-*.png
+*.webm
 .DS_Store
 *.log
 *.zip
