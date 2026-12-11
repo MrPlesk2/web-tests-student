@@ -51,7 +51,7 @@ test('TEST-09. После удаления избранное пусто, а с�
   await catalog.openGuestFavorites();
   await expect(favorites.heading).toBeVisible();
   await expect(favorites.cardTitle(ad)).toBeVisible();
-  await favorites.heart(ad.id).click();
+  await favorites.toggleFavorite(ad.id);
   await expect(favorites.card(ad.id)).toHaveCount(0);
   await expect(favorites.cards).toHaveCount(0);
   await expect(favorites.empty).toBeVisible();

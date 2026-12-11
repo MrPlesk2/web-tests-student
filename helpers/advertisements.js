@@ -30,13 +30,13 @@ export class AdvertisementApi {
     return response.json();
   }
 
-  async removeCreated({ id, title }) {
+  async removeCreated(id) {
     const params = { id };
     const response = await this.request.get(endpoint, { params });
     if (!response.ok()) throw new Error(`Проверка объявления ${id}: HTTP ${response.status()}`);
     const ad = await response.json();
-    if (!this.ownerId || ad.user_id !== this.ownerId || ad.id !== id || ad.title !== title) {
-      throw new Error(`Удаление отменено: для ${id} не подтверждены ID, владелец или название.`);
+    if (!this.ownerId || ad?.id !== id || ad.user_id !== this.ownerId) {
+      throw new Error(`Удаление отменено: для ${id} не подтверждены ID объявления и его владелец.`);
     }
     const removed = await this.request.delete(endpoint, { headers: this.headers, params });
     if (!removed.ok()) throw new Error(`Удаление ${id}: HTTP ${removed.status()}`);

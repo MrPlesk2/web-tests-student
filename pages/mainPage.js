@@ -24,9 +24,13 @@ export class MainPage extends AdvertisementListPage {
     await this.logo.click();
   }
 
+  async openAdvertisement(ad) {
+    await this.cardTitle(ad).click();
+  }
+
   async addToFavorites(ad) {
     await this.search(ad.title);
-    await this.heart(ad.id).click();
+    await this.toggleFavorite(ad.id);
   }
 
   async openGuestFavorites() {

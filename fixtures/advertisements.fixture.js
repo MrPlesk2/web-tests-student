@@ -5,12 +5,15 @@ import { advertisementData } from '../helpers/advertisementData.js';
 export const test = base.extend({
   advertisements: async ({ request, sellerSession }, use) => {
     const api = new AdvertisementApi(request, sellerSession);
-    const created = new Map();
+    const createdIds = new Set();
     function register(ad, title) {
       if (!ad?.id) throw new Error('Ответ создания объявления не содержит ID для очистки.');
-      created.set(ad.id, { id: ad.id, title });
-      if (ad.title !== title || ad.user_id !== sellerSession.user.id) {
-        throw new Error(`В ответе создания ${ad.id} не совпадает название или ID продавца.`);
+      if (ad.user_id !== sellerSession.user.id) {
+        throw new Error(`Объявление ${ad.id} не зарегистрировано для удаления: ответ создания не подтверждает продавца.`);
+      }
+      createdIds.add(ad.id);
+      if (ad.title !== title) {
+        throw new Error(`Название объявления ${ad.id}: ожидалось ${JSON.stringify(title)}, получено ${JSON.stringify(ad.title)}.`);
       }
       return ad;
     }
@@ -21,9 +24,9 @@ export const test = base.extend({
       });
     } finally {
       const errors = [];
-      for (const ad of created.values()) {
+      for (const id of createdIds) {
         try {
-          await api.removeCreated(ad);
+          await api.removeCreated(id);
         } catch (error) {
           errors.push(error);
         }

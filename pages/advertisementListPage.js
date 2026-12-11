@@ -19,6 +19,10 @@ export class AdvertisementListPage extends BasePage {
     return this.card(id).locator('[data-marker="favorite-button"]');
   }
 
+  async toggleFavorite(id) {
+    await this.heart(id).click();
+  }
+
   async search(title) {
     await this.searchInput.fill(title);
   }

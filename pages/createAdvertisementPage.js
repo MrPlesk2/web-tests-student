@@ -12,6 +12,11 @@ export class CreateAdvertisementPage extends BasePage {
     this.quantity = this.form.getByRole('spinbutton');
     this.photo = this.form.locator('[data-marker="photo-input"]');
     this.preview = this.form.getByRole('img', { name: 'New preview 1', exact: true });
+    this.titleError = this.form.locator('[data-marker="title-error"]');
+    this.descriptionError = this.form.locator('[data-marker="description-error"]');
+    this.photoError = this.form.locator('[data-marker="photo-error"]');
+    this.priceError = this.form.locator('[data-marker="price-error"]');
+    this.quantityError = this.form.locator('[data-marker="quantity-error"]');
     this.submitButton = this.form.getByRole('button', { name: 'Опубликовать', exact: true });
   }
 
@@ -27,10 +32,6 @@ export class CreateAdvertisementPage extends BasePage {
     await this.quantity.fill(String(quantity));
     await this.photo.setInputFiles(photoPath);
     await this.preview.waitFor();
-  }
-
-  error(message) {
-    return this.form.getByText(message, { exact: true });
   }
 
   async submit() {
